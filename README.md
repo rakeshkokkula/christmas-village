@@ -13,10 +13,10 @@ A quiet, snowy 3D village lit up for Christmas, made to share as a personalised 
 Add names to the link:
 
 ```
-https://rakeshkokkula.github.io/christmas-village/?to=Sravya&from=Rakesh
+https://rakeshkokkula.github.io/christmas-village/?to=NAME&from=YOUR_NAME
 ```
 
-The page then says "Merry Christmas, Sravya" with "From Rakesh" under it.
+The page then greets them by name, with your name under it.
 
 ## Run it
 
