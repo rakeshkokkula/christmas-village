@@ -1,0 +1,53 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b1428; color: #fff; }
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#loader {
+  position: fixed; inset: 0; display: grid; place-items: center; background: #0b1428;
+  transition: opacity 1.2s ease; z-index: 5; font-size: 14px; letter-spacing: .08em; color: #b9c6e4;
+}
+#loader.gone { opacity: 0; pointer-events: none; }
+
+#greeting {
+  position: fixed; top: max(28px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+  pointer-events: none; text-shadow: 0 2px 18px rgba(0, 10, 40, .8); transition: opacity 2s ease, transform 2s ease;
+}
+#greeting.hidden { opacity: 0; transform: translateY(-10px); }
+#greeting .te { font-family: 'Mallanna', sans-serif; font-size: clamp(21px, 5.4vw, 28px); text-shadow: 0 1px 10px rgba(10, 20, 50, .85); color: #ffd9a0; margin-bottom: 4px; }
+#greeting h1 { font-family: 'Mountains of Christmas', cursive; font-weight: 700; font-size: clamp(38px, 9.5vw, 74px); line-height: 1.05; color: #fff6e6; }
+#greeting h1 span { display: block; font-size: .8em; color: #ffe2b0; }
+#greeting .from { margin-top: 6px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #c9d5f0; }
+
+#controls {
+  position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity 1.5s ease;
+}
+#controls.hidden { opacity: 0; pointer-events: none; }
+#controls button {
+  font: 500 13px 'Inter', sans-serif; color: #f4f1ea; background: rgba(15, 25, 50, .5);
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s ease;
+}
+#controls button[aria-pressed="true"] { background: rgba(200, 60, 50, .78); border-color: rgba(255, 200, 180, .5); }
+#modes { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 18, 40, .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#modes button { border-color: transparent; background: transparent; padding: 9px 18px; font-size: 14px; }
+.toggles { display: flex; gap: 8px; }
+.toggles button { font-size: 12px !important; padding: 6px 12px !important; }
+
+/* in play modes the greeting gets small so you can see where you're going */
+body.playing #greeting { transform: scale(.5); transform-origin: top center; opacity: .85; }
+
+#hint {
+  position: fixed; left: 0; right: 0; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 104px); text-align: center;
+  font-size: 12px; color: #e6ecfa; text-shadow: 0 1px 8px rgba(0, 10, 40, .9); opacity: 0; transition: opacity .6s ease; pointer-events: none;
+}
+#hint.show { opacity: .9; }
+
+#stick {
+  position: fixed; left: 22px; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 130px); width: 112px; height: 112px; border-radius: 50%;
+  background: rgba(15, 25, 50, .35); border: 1px solid rgba(255, 255, 255, .3); display: none; touch-action: none;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#stick.show { display: block; }
+#stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, .8); pointer-events: none; }
